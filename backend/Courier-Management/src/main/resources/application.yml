@@ -12,3 +12,16 @@ spring:
     url: jdbc:postgresql://localhost:5432/courierdb
     username: postgres
     password: postgres
+  kafka:
+    consumer:
+      bootstrap-servers: localhost:9092
+      group-id: courier-management
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        spring.json.trusted.packages: "*"
+        spring.json.type.mapping: >
+          delivery_placed_event:br.com.ivanferreira.awdelivery.courier.management.infrastructure.event.DeliveryPlacedIntegrationEvent,
+          delivery_picked_up_event:tools.jackson.databind.JsonNode,
+          delivery_fulfilled_event:br.com.ivanferreira.awdelivery.courier.management.infrastructure.event.DeliveryFulfilledIntegrationEvent
