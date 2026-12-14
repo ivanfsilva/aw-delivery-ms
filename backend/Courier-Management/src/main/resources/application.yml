@@ -25,3 +25,10 @@ spring:
           delivery_placed_event:br.com.ivanferreira.awdelivery.courier.management.infrastructure.event.DeliveryPlacedIntegrationEvent,
           delivery_picked_up_event:tools.jackson.databind.JsonNode,
           delivery_fulfilled_event:br.com.ivanferreira.awdelivery.courier.management.infrastructure.event.DeliveryFulfilledIntegrationEvent
+  eureka:
+    client:
+      server-url:
+        defaultZone: http://localhost:8761/eureka/
+    instance:
+      instance-id: ${random.value}
+      prefer-ip-address: true
